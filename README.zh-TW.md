@@ -2,88 +2,63 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文
 
-本專案記錄並維護 DEVONthink 的使用指南，包括腳本和適合 agent 使用的 skills。
+本儲存庫是一個 **Antigravity Native Plugin** 兼 DEVONthink 實用工具集，包含分級 Rules、自訂 Slash Commands（Skills）、`PreToolUse` 安全鉤子、專用審計 Subagent，以及 DEVONthink 桌面腳本與教學。
 
-## Using DEVONthink Skill set [using-dt-skills](using-dt-skills)
+## Antigravity 外掛
 
-用於在 DEVONthink 中蒐集原始資料、撰寫調研報告與專案文件、記錄專案進度的 Agent Skills。
+### 包含內容
 
-| 技能 | 用途 |
+- **分級 Rules（`rules/`）**
+  - `devonthink-knowledge.md`（`always_on`）：將 DEVONthink 知識庫與專案原始碼、網路資料同等視為常規資訊來源，處理需求/設計/歷史決策前先查知識庫。
+  - `devonthink-groups.md`（`always_on`）：任何情況下嚴禁建立 DEVONthink 群組或子群組，缺失時立即停止並詢問使用者。
+  - `devonthink-target-resolution.md`（`model_decision`）：僅在讀寫 DEVONthink 紀錄時按需載入，依優先順序解析目標資料庫或專案群組。
+  - `devonthink-multimedia.md`（`model_decision`）：僅在插入圖片/附件時按需載入，禁止 base64 嵌入，統一匯入至 `Assets`/`medias` 群組並以 `x-devonthink-item` 連結引用。
+- **自訂 Slash Commands / Skills（`skills/`）**
+
+| 指令 / 技能 | 用途 |
 | --- | --- |
-| dt-source-capture | 依使用者要求儲存 PDF 原始檔和完整 HTML 網頁，不自動歸檔一般調研中引用的資料 |
-| dt-writing-research-report | 進行調研、審閱報告大綱，撰寫、修訂並儲存調研報告 |
-| dt-writing-project-documents | 建立、修訂並儲存需求釐清、設計文件、開發計畫、復盤與實驗結果紀錄；優先使用 Markdown，呈現實驗資料或使用者明確要求時使用 HTML |
-| dt-progress-recorder | 使用者驗收後，在專案進度檔案中追加完成結果與關鍵決策 |
+| `/dt-doc`（`dt-doc`） | 建立或修訂專案文件（需求釐清、設計文件、開發計畫、復盤、實驗紀錄），支援 Markdown 與單檔 HTML |
+| `/dt-research`（`dt-research`） | 進行調研、先審閱大綱再撰寫/修訂調研報告 |
+| `/dt-save`（`dt-save`） | 僅在使用者明確要求時將 PDF 原始檔或完整 HTML 網頁儲存至 `raw-resources` |
+| `/dt-progress`（`dt-progress`） | 需求經使用者驗收後，於 `progress.md` 末尾追加單行進度紀錄 |
+| `/dt-audit-leaks`（`dt-audit-leaks`） | 審計 Git 歷史中的 DEVONthink 條目連結外洩、診斷 hook 拒絕並清理歷史 |
+
+- **Lifecycle Hooks（`hooks.json`、`hooks/`）**
+  - `block-dt-group-create`：`PreToolUse` 硬門禁，直接攔截 `create_group_path` 與 `type="group"` 的 `create_record` 呼叫。
+  - `block-dt-url-leak`：`PreToolUse` 硬門禁，攔截寫入 Git 追蹤檔案或 `git commit`/`git tag` 指令中的裸 `x-devonthink-item://` 連結（放行 `GEMINI.local.md`、`AGENTS.local.md` 等本機規則檔與 `.gitignore` 忽略檔案）。
+- **專用 Subagent（`agents/dt-leak-auditor.md`）**
+  - 於獨立唯讀上下文中執行 Git 歷史掃描與 `pre-push` 拒絕排查，避免污染主對話上下文。
 
 ### 安裝與更新
 
-透過 [skills CLI](https://github.com/vercel-labs/skills) 從 GitHub 安裝技能。以下指令安裝 `master` 分支的最新內容；更新時，重新執行相應指令即可。
+> 前置條件：於 Antigravity 中已設定 `devonthink` MCP server（`~/.gemini/config/mcp_config.json`）。
 
-安裝或更新全套技能：
-
-```sh
-npx skills add https://github.com/gawainx/awesome-devonthink/tree/master/using-dt-skills --global --skill '*'
-```
-
-安裝或更新單一技能：
+**作為 Antigravity 外掛一鍵安裝（推薦）：**
 
 ```sh
-npx skills add https://github.com/gawainx/awesome-devonthink/tree/master/using-dt-skills --global --skill dt-writing-project-documents
+agy plugin install https://github.com/gawainx/awesome-devonthink.git
 ```
 
-如需固定版本，可將上述 URL 中的 `master` 替換為版本 tag（例如 `v1.1.0`）；升級時，替換為目標版本 tag 後重新執行。
-
-依提示選擇 AI 助理；出現安裝方式選項時，選擇 **Symlink (Recommended)**，讓多個助理共用同一份技能副本。
-
-### 技能使用說明
-
-DEVONthink MCP 支援對知識庫內容進行讀取、寫入、修改等操作。使用本儲存庫的技能時，只需在你正在開發的專案程式碼儲存庫中填入專案的 group URL，agent 呼叫技能時即可自動讀取。
-
-優先順序如下（由高到低）：
-
-1. 使用者 Prompt 中直接提供的有效 DEVONthink URL 來源
-2. 目前對話歷史中提及的有效來源
-3. 專案目錄中的 `AGENTS.*.md` 或 `CLAUDE.*.md`，例如 `AGENTS.env.md`、`AGENTS.local.md`，然後是專案 `.cursor/rules/` 中檔名包含 `.local.` 的 `devonthink-target*.mdc`
-4. 專案目錄中的 `AGENTS.md` 或 `CLAUDE.md`，然後是專案 `.cursor/rules/` 中的其餘 `.mdc`
-5. 系統提供的 `~/.codex/AGENTS.*.md` 或 `~/.claude/CLAUDE.*.md`，然後是 `~/.cursor/rules/devonthink-target.local.mdc`
-6. 系統全域的 `~/.codex/AGENTS.md` 或 `~/.claude/CLAUDE.md`，然後是 `~/.cursor/rules/` 中常駐的 `devonthink-*.mdc`。已經注入目前上下文的 Cursor User Rules 與這一級並列
-
-隨規則分發的檔案裡不包含專案群組 URL。把這個 URL 寫進上面某一級的檔案，例如專案內的 `.cursor/rules/devonthink-target.mdc`，或對所有專案生效的 `~/.cursor/rules/devonthink-target.mdc`。
-
-一個完整的知識庫除了用於儲存，還應該能被檢索和看見。Claude 與 Codex 將下列指令貼到全域 AGENTS.md（或 CLAUDE.md）。Cursor 的同一條指令在下一節的 `devonthink-knowledge.mdc` 中。
-
-> 將 DEVONthink 知識庫、專案原始碼和網路資料作為常規資訊來源，根據任務主動檢索相關內容；涉及既有專案的需求、設計和歷史決策時，先讀取知識庫中的相關紀錄，並結合目前原始碼及外部資料做出判斷。
-
-## Cursor 規則 [rules](rules)
-
-給 Cursor 使用的 DEVONthink 常駐指令。
-
-| 規則 | 用途 |
-| --- | --- |
-| devonthink-knowledge | 將 DEVONthink 知識庫、專案原始碼和網路資料作為常規資訊來源 |
-| devonthink-groups | 不建立 DEVONthink 群組或子群組；所需群組不存在時停下來詢問使用者 |
-
-### 安裝與更新
-
-[rulesx](https://github.com/refinist/rulesx) 會把 `rules/*.mdc` 複製到目前工作目錄下的 `.cursor/rules/`。它沒有全域安裝參數，也不能選擇 git tag。更新時重新執行同一條指令。安裝時加上 `--rule 'devonthink-*'`，只取這些規則。互動選擇和 `--rule '*'` 還會把本儲存庫的 `AGENTS.md` 與 `CLAUDE.md` 複製到目標目錄。
-
-為所有專案安裝或更新時，先進入使用者主目錄。rulesx 依目前目錄寫入，檔案會落到 `~/.cursor/rules/`：
+**僅安裝 Skills（跨端 `skills` CLI 相容）：**
 
 ```sh
-cd "$HOME"
-npx rulesx add https://github.com/gawainx/awesome-devonthink --rule 'devonthink-*'
+npx skills add https://github.com/gawainx/awesome-devonthink/tree/master/skills --global --skill '*'
 ```
 
-只給一個專案安裝或更新時，在該專案根目錄執行上面的 `npx` 指令。檔案會落到該專案的 `.cursor/rules/`。
+### 設定專案目標群組
 
-需要固定版本時，先檢出對應 tag，再從該目錄安裝：
+請勿將裸 `x-devonthink-item://` 連結提交至共享 Git 檔案，建議寫入受 `.gitignore` 忽略的本機規則檔（如 `GEMINI.local.md` 或 `AGENTS.local.md`）。目標解析優先順序如下：
 
-```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/gawainx/awesome-devonthink.git /tmp/awesome-devonthink
-cd "$HOME"
-npx rulesx add /tmp/awesome-devonthink --rule 'devonthink-*'
-```
+1. 目前使用者 Prompt 中直接提供的有效 DEVONthink URL
+2. 目前對話歷史中已提及的有效目標
+3. 工作區本機檔案：`GEMINI.local.md`、`AGENTS.local.md`、`AGENTS.env.md` 或 `.agents/rules/*.local.md`
+4. 工作區共享檔案：`GEMINI.md`、`AGENTS.md` 或 `.agents/rules/*.md`
+5. 全域 Antigravity 規則：`~/.gemini/config/rules/*.md` 或 `~/.gemini/GEMINI.md`
+
+## 宿主機 Git Hooks（[git-rules](git-rules/README.md)）
+
+可選的全域 Git hooks（`pre-commit`、`commit-msg`、`pre-push` 等），在手動或非 Agent 的 Git 操作中同樣阻止裸 `x-devonthink-item://` 連結進入儲存庫。詳見 [git-rules/README.md](git-rules/README.md)。
 
 ## 擴充美化腳本
 
-- [KaTeX 支援腳本](extended-scripts/katex-support/devonthink-katex.js)：為 Markdown 預覽載入 KaTeX。使用教學請參考 [在 DEVONthink 中顯示 Markdown 數學公式](tutorials/markdown-math.zh-CN.md)（簡體中文）
+- [KaTeX 支援腳本](extended-scripts/katex-support/devonthink-katex.js)：為 Markdown 預覽載入 KaTeX。使用教學請參考 [在 DEVONthink 中顯示 Markdown 數學公式](tutorials/markdown-math.zh-CN.md)（簡體中文）。
