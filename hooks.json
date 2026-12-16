@@ -1,0 +1,30 @@
+{
+  "block-dt-group-create": {
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|.*create_group_path.*|.*create_record.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/block-dt-group-create.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "block-dt-url-leak": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/block-dt-url-leak.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
