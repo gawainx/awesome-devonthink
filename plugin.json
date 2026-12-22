@@ -2,7 +2,7 @@
   "name": "awesome-devonthink",
   "displayName": "DEVONthink",
   "version": "2.0.0",
-  "description": "DEVONthink knowledge base workflow for Antigravity: always-on knowledge retrieval, guarded writing rules, slash commands for docs, research, capture, progress, and leak-prevention hooks.",
+  "description": "DEVONthink knowledge base workflow for Antigravity: on-demand knowledge retrieval, guarded writing rules, slash commands for docs, research, capture, progress, and leak-prevention hooks.",
   "repository": "https://github.com/gawainx/awesome-devonthink",
   "suggestedPrompts": [
     "/dt-doc Write a design document for the current requirement in DEVONthink",
