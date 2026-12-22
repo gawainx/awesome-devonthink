@@ -1,22 +1,22 @@
 ---
 trigger: model_decision
-description: Load when locating a target DEVONthink database, project group, or progress file for reading or writing records.
+description: 读写 DEVONthink 记录时，用于定位目标数据库、项目分组或进度文件。
 ---
 
-# DEVONthink Target Resolution
+# DEVONthink 目标位置解析
 
-When writing or updating records in DEVONthink, determine the target location using the first source below (in order of priority) that provides a valid DEVONthink URL, and stop there:
+向 DEVONthink 写入或更新记录时，按以下优先级依次查找，取首个提供有效 DEVONthink URL 的来源作为目标位置并停止查找：
 
-1. A valid DEVONthink URL given directly in the user's current prompt
-2. A valid target mentioned earlier in the current conversation
-3. Workspace local instruction/rule files: `GEMINI.local.md`, `AGENTS.local.md`, `AGENTS.env.md`, or `.agents/rules/*.local.md`
-4. Workspace shared instruction/rule files: `GEMINI.md`, `AGENTS.md`, or `.agents/rules/*.md`
-5. Global Antigravity rules: `~/.gemini/config/rules/*.md` or `~/.gemini/GEMINI.md`
+1. 用户当前提示词中直接给出的有效 DEVONthink URL
+2. 当前对话此前明确提及的有效目标
+3. 工作区本地指令或规则文件：`GEMINI.local.md`、`AGENTS.local.md`、`AGENTS.env.md` 或 `.agents/rules/*.local.md`
+4. 工作区共享指令或规则文件：`GEMINI.md`、`AGENTS.md` 或 `.agents/rules/*.md`
+5. 全局 Antigravity 规则：`~/.gemini/config/rules/*.md` 或 `~/.gemini/GEMINI.md`
 
-## Resolution Rules
+## 解析规则
 
-- Locate records and groups directly by the UUID/identifier in the DEVONthink link through the DEVONthink MCP; do not re-search by display name.
-- If a source provides a project group or item link when a database is needed (such as for `/dt-save`), resolve its parent database via the MCP and use the root `raw-resources` group of that database.
-- For `/dt-progress`, accept only sources explicitly designated as the current project's progress file or project group; ignore unrelated document links.
-- If no unique target can be determined, or the required group does not exist, stop and ask the user. Never create a group or silently pick a fallback location.
-- If the DEVONthink MCP is unavailable or fails, stop and report the error; do not fall back to writing into a local `docs/` folder in the code repository on your own.
+- 通过 DEVONthink MCP 直接按 DEVONthink 链接中的 UUID/标识符定位记录和分组，不要按显示名称重新搜索。
+- 当需要目标数据库（例如 `/dt-save`），而来源提供的是项目分组或条目链接时，通过 MCP 解析其所属数据库，并使用该数据库根目录下的 `raw-resources` 分组。
+- 执行 `/dt-progress` 时，仅采纳明确指定为当前项目进度文件或项目分组的来源，忽略无关文档链接。
+- 若无法确定唯一目标，或所需分组不存在，必须停止并询问用户。严禁创建分组或静默选择兜底位置。
+- 若 DEVONthink MCP 不可用或调用失败，必须停止并报告错误；严禁擅自回退为写入代码仓库本地的 `docs/` 目录。

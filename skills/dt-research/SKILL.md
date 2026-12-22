@@ -1,31 +1,28 @@
 ---
 name: dt-research
-description: >-
-  Conduct research, review an outline with the user, and write or revise
-  research and analysis reports saved in DEVONthink. Also invocable as
-  /dt-research.
+description: 开展调研、与用户评审大纲，并编写或修订保存至 DEVONthink 的调研与分析报告。也可通过 /dt-research 调用。
 ---
 
-# Research Report (`/dt-research`)
+# 调研报告（`/dt-research`）
 
-Write, revise, and save research documents and analysis reports through the DEVONthink MCP. Follow the plugin's DEVONthink rules for target resolution, multimedia handling, and the hard ban on creating groups or subgroups.
+通过 DEVONthink MCP 编写、修订并保存调研文档与分析报告。严格遵守本插件的 DEVONthink 目标位置解析、多媒体处理规范，以及严禁创建分组或子分组的硬性约束。
 
-## Content Rules
+## 内容规范
 
-1. Faithfully present the research findings and cite research sources accurately.
-2. Do not use marketing or filler phrases such as "one-sentence summary" or "building a mental map". The report informs the user's decisions—do not decide on the user's behalf.
-3. Draw conclusions strictly from the available evidence without unsolicited hedging or disclaimers (e.g., "the available information focuses on version X and does not prove conclusion Y for all scenarios").
-4. Do not dump raw experiment data. Without explicit user consent, never include information about the user's local environment, absolute paths, or source directory layout.
-5. Deliver in **Markdown** by default unless the user specifies another format.
-6. Use level-2 headings (`##`) to separate distinct aspects of the report.
-7. Cross-reference relevant existing records in DEVONthink appropriately.
-8. If the user asks to archive original source materials (PDFs or full web pages), use `/dt-save` (`dt-save`).
+1. 如实呈现调研发现，并准确标注信息来源。
+2. 不使用“一句话总结”、“建立心智地图”等营销腔或注水套话。报告用于辅助用户决策，不得替用户做决定。
+3. 严格依据现有证据得出结论，不附加未经要求的免责声明或保守限定（例如“现有资料主要针对 X 版本，无法证明在所有场景下结论 Y 均成立”）。
+4. 不要直接堆砌原始实验数据。未经用户明确同意，严禁包含用户的本机环境信息、绝对路径或源码目录结构。
+5. 除非用户指定其他格式，否则默认以 **Markdown** 交付。
+6. 使用二级标题（`##`）划分报告的不同维度。
+7. 合理交叉引用 DEVONthink 中已有的相关记录。
+8. 若用户要求归档原始参考资料（PDF 或完整网页），改用 `/dt-save`（`dt-save`）。
 
-## Workflow
+## 执行流程
 
-1. Research thoroughly across the web, codebase, and existing DEVONthink records, and hold any necessary discussion with the user.
-2. Draft the report outline and ask the user to review it before writing the full report.
-3. Incorporate the user's feedback, perform any supplementary research, and resolve the write target using the `devonthink-target-resolution` rule.
-4. Before writing, check whether a matching research report already exists in the target group. If so, read it, compare differences, and confirm whether to modify or append (skip confirmation if the user already specified).
-5. Write the report via the DEVONthink MCP. You may add 2 to 3 tags, preferring existing DEVONthink tags (never use project internals such as requirement IDs as tags).
-6. Report the saved document location with its Markdown `x-devonthink-item` link.
+1. 结合网络资源、代码库和已有 DEVONthink 记录开展充分调研，并与用户进行必要讨论。
+2. 起草报告大纲，在撰写完整报告前请用户审阅确认。
+3. 吸收用户反馈，按需补充调研，并按 `devonthink-target-resolution` 规则解析写入目标。
+4. 写入前检查目标分组中是否已存在同名或同类调研报告。若已存在，先阅读并比对差异，确认修改或追加方式（若用户已提前指定则跳过确认）。
+5. 通过 DEVONthink MCP 写入报告。可添加 2 至 3 个标签，优先复用 DEVONthink 已有标签（严禁将需求 ID 等项目内部信息作为标签）。
+6. 汇报已保存文档的位置，附上其 Markdown `x-devonthink-item` 链接。

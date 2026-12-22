@@ -1,50 +1,47 @@
 ---
 name: dt-doc
-description: >-
-  Create or revise project documents in DEVONthink (requirement clarifications,
-  design documents, development plans, retrospectives, or experiment result
-  records). Supports Markdown and single-file HTML. Also invocable as /dt-doc.
+description: 在 DEVONthink 中创建或修订项目文档（需求澄清、设计文档、开发计划、复盘报告或实验结果记录）。支持 Markdown 与单文件 HTML。也可通过 /dt-doc 调用。
 ---
 
-# Project Document Writing (`/dt-doc`)
+# 项目文档编写（`/dt-doc`）
 
-Create, revise, and save project documents through the DEVONthink MCP. Follow the plugin's DEVONthink rules for target resolution, multimedia handling, and the hard ban on creating groups or subgroups.
+通过 DEVONthink MCP 创建、修订并保存项目文档。严格遵守本插件的 DEVONthink 目标位置解析、多媒体处理规范，以及严禁创建分组或子分组的硬性约束。
 
-## Document Types
+## 文档类型
 
-- **Engineering-state documents (default)**: Requirement clarifications, designs, development plans, development process records, retrospectives, and experiment result records. Faithfully record current project state, existing implementation, plans, and process facts without repeatedly confirming the type.
-- **External release documents**: Do not disclose internal engineering-state details such as mock APIs or automated tests; keep only formal content intended for the audience.
-- If the document type cannot be reliably determined, confirm with the user before writing.
+- **工程态文档（默认）**：包括需求澄清、设计文档、开发计划、开发过程记录、复盘报告和实验结果记录。如实记录当前项目状态、已有实现、计划与过程事实，无需反复向用户确认文档类型。
+- **对外发布文档**：不得披露 mock API、自动化测试等内部工程态细节，仅保留面向外部读者的正式内容。
+- 若无法可靠判断文档类型，在动笔前先向用户确认。
 
-## Format Selection
+## 格式选择
 
-- Prefer **Markdown** for requirement clarifications, designs, development plans, handoff docs, and retrospectives.
-- Use **HTML** when presenting experiment data or when explicitly requested by the user. Before writing HTML, read [html-report.md](./references/html-report.md).
+- 需求澄清、设计文档、开发计划、交接文档和复盘报告优先使用 **Markdown**。
+- 展示实验数据或用户明确要求时使用 **HTML**。编写 HTML 前，先阅读 [html-report.md](./references/html-report.md)。
 
-## Content Rules
+## 内容规范
 
-1. Unless explicitly requested, do not record routine development logs (such as "xx tests passed" or "added xx files, xx functions").
-2. Put the date at the beginning of the document, precise to the day only (no time of day).
-3. Use DEVONthink cross-references appropriately to link related records.
-4. When content originates from another skill's output or a conversation summary, apply these formatting rules without altering the core content.
-5. For a single requirement, keep "requirement clarification, design document, development plan" in one document by default, separated by level-2 headings (`##`).
-6. Reflect user-provided information and objective project facts faithfully, without exaggeration or omitting existing implementation. Do not add unsolicited hedging or disclaimers (such as "scope of applicability", "cannot prove", or "experiment has not been run so X cannot be determined").
-7. Write in the user's common language, keeping code and technical terms in English. Keep each Markdown body paragraph on a single line; break lines only for structural elements (headings, lists, tables, code blocks) and never insert hard line breaks for display width.
-8. Use absolute paths when referencing files; for non-local environments, include the server IP.
+1. 除非用户明确要求，否则不要记录例行开发日志（例如“通过了 xx 个测试”或“新增了 xx 个文件、xx 个函数”）。
+2. 在文档开头标注日期，仅精确到日（不写具体时间）。
+3. 合理使用 DEVONthink 交叉引用链接关联相关记录。
+4. 当内容来源于其他 skill 的输出或对话总结时，在不改变核心内容的前提下套用本规范的格式要求。
+5. 同一需求的“需求澄清、设计文档、开发计划”默认合并写在同一份文档中，用二级标题（`##`）分隔。
+6. 如实反映用户提供的信息和客观项目事实，不夸大，也不遗漏已有实现。不要主动添加未经要求的免责声明或保守限定（例如“适用范围”、“无法证明”或“尚未运行实验因此无法确定 X”）。
+7. 使用用户常用语言编写正文，代码与技术术语保留英文。每个 Markdown 正文段落保持单行连贯，仅在结构元素（标题、列表、表格、代码块）处换行，严禁为了控制显示宽度而插入硬换行。
+8. 引用文件时使用绝对路径；涉及非本机环境时同时写明服务器 IP。
 
-## Naming Rules
+## 命名规范
 
-1. Name the document from its subject with the matching extension, e.g., `Project Init.md` or `Experiment Results.html`.
-2. Use readable titles with normal spaces; do not replace spaces with hyphens or underscores. Keep names concise.
-3. Add or preserve a requirement ID prefix (`r001`, `r002`, ...) **only** when:
-   - revising an existing document that already has an ID prefix,
-   - the user provides a specific ID, or
-   - the user explicitly asks to use requirement IDs (in which case increment from the highest ID in the target group, or start at `r001`).
-   Never invent a requirement ID otherwise.
+1. 根据主题命名文档并附带对应扩展名，例如 `Project Init.md` 或 `Experiment Results.html`。
+2. 标题应自然易读，使用正常空格，不要用连字符或下划线替代空格，名称保持简洁。
+3. **仅**在以下情况添加或保留需求 ID 前缀（`r001`、`r002` 等）：
+   - 修订已带有 ID 前缀的既有文档；
+   - 用户直接指定了具体 ID；
+   - 用户明确要求使用需求 ID（此时在目标分组已有最大 ID 基础上递增，若尚无则从 `r001` 开始）。
+   其他情况一律不得自行编造需求 ID。
 
-## Workflow
+## 执行流程
 
-1. Resolve the target group using the plugin's `devonthink-target-resolution` rule. If unresolved, stop and ask the user.
-2. When given only the project group, write directly into that project group. Never create or use a `docs` subgroup.
-3. Write or update the record via the DEVONthink MCP. Do not add tags unless the user explicitly asks.
-4. Report every written document explicitly with a Markdown link containing its `x-devonthink-item` URL, e.g., `Document written: [Prefill P1 GPU0 GEMM and Chunk Validation](<DEVONthink item link>)`. Never write silently.
+1. 按插件的 `devonthink-target-resolution` 规则解析目标分组。若无法解析，停止并询问用户。
+2. 仅给出项目分组时，直接写入该项目分组。严禁创建或使用 `docs` 子分组。
+3. 通过 DEVONthink MCP 写入或更新记录。除非用户明确要求，否则不要添加标签（tags）。
+4. 明确向用户汇报每一份写入的文档，附上包含 `x-devonthink-item` URL 的 Markdown 链接，例如：`已写入文档：[Prefill P1 GPU0 GEMM and Chunk Validation](<DEVONthink item link>)`。严禁静默写入。

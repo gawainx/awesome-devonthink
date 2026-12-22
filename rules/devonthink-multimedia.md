@@ -1,14 +1,14 @@
 ---
 trigger: model_decision
-description: Load when inserting images, diagrams, or other attachments into DEVONthink Markdown or HTML documents.
+description: 向 DEVONthink Markdown 或 HTML 文档插入图片、图表或其他附件时加载。
 ---
 
-# DEVONthink Multimedia Rules
+# DEVONthink 多媒体规范
 
-DEVONthink supports multimedia content, and Markdown supports Mermaid and MathJax/KaTeX rendering.
+DEVONthink 支持多媒体内容，Markdown 支持 Mermaid 与 MathJax/KaTeX 渲染。
 
-- Never embed images or other media files into Markdown or HTML as `base64` data URIs, under any circumstances.
-- To include an image or attachment:
-  1. Find the existing attachment group: use the group explicitly designated for attachments if provided; otherwise use the existing `Assets` or `medias` group (first letter in either case) in the same database as the target group. If none exists, stop and ask the user.
-  2. Import the image or attachment into that group via the DEVONthink MCP and obtain its full `x-devonthink-item` link.
-  3. Reference the attachment using that `x-devonthink-item` link in the document format being written (Markdown or HTML).
+- 在任何情况下都严禁将图片或其他媒体文件以 `base64` data URI 形式嵌入 Markdown 或 HTML。
+- 插入图片或附件时按以下流程执行：
+  1. 定位已有附件分组：若已显式指定附件分组则直接使用；否则在目标分组所属的同一数据库中查找已有的 `Assets` 或 `medias` 分组（首字母大小写不限）。若均不存在，必须停止并询问用户。
+  2. 通过 DEVONthink MCP 将图片或附件导入该分组，并获取其完整的 `x-devonthink-item` 链接。
+  3. 在所编写文档对应格式（Markdown 或 HTML）中，使用该 `x-devonthink-item` 链接引用附件。

@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: Never create DEVONthink groups or subgroups
+description: 严禁在 DEVONthink 中创建任何分组或子分组
 ---
 
-Never create any group or subgroup in DEVONthink, under any circumstances. If a required group does not exist, stop and ask the user.
+在任何情况下都严禁在 DEVONthink 中创建任何分组或子分组。若所需分组不存在，必须立即停止并询问用户。
