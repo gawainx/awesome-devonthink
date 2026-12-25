@@ -43,5 +43,6 @@ description: 在 DEVONthink 中创建或修订项目文档（需求澄清、设�
 
 1. 按插件的 `devonthink-target-resolution` 规则解析目标分组。若无法解析，停止并询问用户。
 2. 仅给出项目分组时，直接写入该项目分组。严禁创建或使用 `docs` 子分组。
-3. 通过 DEVONthink MCP 写入或更新记录。除非用户明确要求，否则不要添加标签（tags）。
-4. 明确向用户汇报每一份写入的文档，附上包含 `x-devonthink-item` URL 的 Markdown 链接，例如：`已写入文档：[Prefill P1 GPU0 GEMM and Chunk Validation](<DEVONthink item link>)`。严禁静默写入。
+3. 写入前按插件的 `devonthink-tagging` 规则先调用 `list_database_tags` 读取目标库已有标签，为文档选择 1 个体裁标签（`Design`、`Plan`、`Postmortem`、`Experiment` 或 `Handover`）与 1 至 3 个规范大小写的技术标签。
+4. 通过 DEVONthink MCP 写入或更新记录。
+5. 明确向用户汇报每一份写入的文档，附上包含 `x-devonthink-item` URL 的 Markdown 链接，例如：`已写入文档：[Prefill P1 GPU0 GEMM and Chunk Validation](<DEVONthink item link>)`。严禁静默写入。

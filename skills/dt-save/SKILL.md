@@ -17,5 +17,5 @@ description: 在用户明确要求时，将原始参考资料（原始 PDF 或�
 
 1. 从对话历史和前置调研步骤中识别待保存的 PDF 文件或网页 URL。上下文中已明确的 URL 不要反复向用户索取。
 2. 按 `devonthink-target-resolution` 规则解析目标数据库（或使用用户明确指定的保存位置）。默认保存至该数据库根目录下的 `raw-resources` 分组。若无法确定唯一数据库或 `raw-resources` 分组不存在，必须停止并询问用户。
-3. 通过 DEVONthink MCP 导入原始 PDF 或抓取完整 HTML 网页。遇到 PDF 下载链接时，必须先获取真实 PDF 文件——严禁将 HTML 落地页或下载页当作 PDF 保存。保留来源 URL 以便溯源。
+3. 按插件的 `devonthink-tagging` 规则先调用 `list_database_tags` 读取目标库已有标签，通过 DEVONthink MCP 导入原始 PDF 或抓取完整 HTML 网页并为其打标（固定包含体裁标签 `Reference`，搭配 1 至 3 个规范大小写的技术标签）。遇到 PDF 下载链接时，必须先获取真实 PDF 文件——严禁将 HTML 落地页或下载页当作 PDF 保存。保留来源 URL 以便溯源。
 4. 校验已保存记录与预期资料及格式一致后，返回其 Markdown `x-devonthink-item` 链接。

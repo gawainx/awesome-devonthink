@@ -24,5 +24,5 @@ description: 开展调研、与用户评审大纲，并编写或修订保存至 
 2. 起草报告大纲，在撰写完整报告前请用户审阅确认。
 3. 吸收用户反馈，按需补充调研，并按 `devonthink-target-resolution` 规则解析写入目标。
 4. 写入前检查目标分组中是否已存在同名或同类调研报告。若已存在，先阅读并比对差异，确认修改或追加方式（若用户已提前指定则跳过确认）。
-5. 通过 DEVONthink MCP 写入报告。可添加 2 至 3 个标签，优先复用 DEVONthink 已有标签（严禁将需求 ID 等项目内部信息作为标签）。
+5. 按插件的 `devonthink-tagging` 规则先调用 `list_database_tags` 读取目标库已有标签，通过 DEVONthink MCP 写入报告并打标：固定包含体裁标签 `Research`，搭配 1 至 3 个规范大小写的技术标签。
 6. 汇报已保存文档的位置，附上其 Markdown `x-devonthink-item` 链接。

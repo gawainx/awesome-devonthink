@@ -26,5 +26,31 @@
         ]
       }
     ]
+  },
+  "guard-dt-tags": {
+    "PostToolUse": [
+      {
+        "matcher": "call_mcp_tool|.*list_database_tags.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/guard-dt-tags.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|.*create_record.*|.*set_record_tags.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/guard-dt-tags.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
